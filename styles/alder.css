@@ -157,7 +157,7 @@
 .al-blocked-h p { margin: 4px 0 0; color: var(--al-muted); font-size: 14px; }
 .al-blocked-h .al-chip { margin-left: auto; }
 .al-blocked-ic { flex: none; width: 48px; height: 48px; border-radius: 999px; background: #FDE8E4; color: #B42318; display: grid; place-items: center; }
-.al-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.al-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .al-tiles > span { border-radius: 16px; background: #F5F6F2; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .al-tiles small { font-size: 12.5px; font-weight: 700; color: var(--al-muted); }
 .al-tiles b { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
@@ -242,7 +242,7 @@
   .al-col.is-side { order: -1; }
   .al-bal b { font-size: 40px; }
   .al-acts .al-btn { flex: 1; }
-  .al-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .al-tiles { grid-template-columns: minmax(0, 1fr); }
   .al-two { grid-template-columns: minmax(0, 1fr); }
   .al-blocked-h { flex-wrap: wrap; }
   .al-blocked-h .al-chip { margin-left: 0; }

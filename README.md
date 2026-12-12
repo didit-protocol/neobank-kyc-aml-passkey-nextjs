@@ -17,10 +17,12 @@ Each step names the Didit product and the call that does the work.
 ### 1. Open an account with a passkey (Didit Authentication)
 
 A customer signs up in the bank's own page.
-Passkey comes first, with Google, Apple and an email code as fallbacks.
+Passkey comes first, with Google, Apple and an email code as fallbacks, and bot protection on the form.
+The form also shows what the Signals SDK read from the browser, as `browser on OS`.
+The SDK only collects the device fingerprint and evidence: Didit scores bots on its servers, so the demo shows no bot score.
 The app wraps the page in `<DiditAuth>` from `@didit-protocol/auth-nextjs` and lets `diditAuthProxy` serve the sign-up, callback and session routes.
 
-![The Alder sign-up page with Create a passkey, Google, Apple and email code options](docs/images/alder-neobank-passkey-sign-up.webp)
+![The Alder sign-up page with Create a passkey, Google, Apple and email code options and a Signals device callout showing the visitor's browser and OS](docs/images/alder-neobank-passkey-sign-up.webp)
 
 From `middleware.ts` (lines 11-26):
 
@@ -208,7 +210,7 @@ sequenceDiagram
 | Capability | Didit product | Where in the code |
 | --- | --- | --- |
 | Passkey, Google, Apple and email-code sign-up | Authentication | `middleware.ts`, `app/layout.tsx`, `lib/didit/provider.tsx` |
-| Device fingerprint and bot score | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
+| Device fingerprint (browser and OS shown in the demo; bot scoring runs server side at Didit) | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
 | KYC and AML onboarding | Verification and AML screening | `app/api/fintech/onboarding/route.ts`, `scripts/lib/workflows.mjs` |
 | Payments unlock after approval | Verification decision | `app/api/fintech/token/route.ts` |
 | Monitored payments | Transaction Monitoring | `lib/fintech/alder.ts`, `components/fintech/use-alder.ts` |
