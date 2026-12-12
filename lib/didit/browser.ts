@@ -194,8 +194,9 @@ export function describeAgent(userAgent: string): {
 
 /**
  * What signals knows about this device right now: the persistent id it
- * attaches to every event and transaction, whether it was just created and
- * the bot score. Null where the fingerprint cannot run.
+ * attaches to every event and transaction, and whether it was just created.
+ * Bot scoring is not read here: Didit scores it on its servers from the
+ * evidence the browser sends. Null where the fingerprint cannot run.
  */
 export async function readDevice(): Promise<DeviceSummary | null> {
   try {

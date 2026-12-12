@@ -208,7 +208,7 @@ sequenceDiagram
 | Capability | Didit product | Where in the code |
 | --- | --- | --- |
 | Passkey, Google, Apple and email-code sign-up | Authentication | `middleware.ts`, `app/layout.tsx`, `lib/didit/provider.tsx` |
-| Device fingerprint and bot score | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
+| Device fingerprint (browser and OS shown in the demo; bot scoring runs server side at Didit) | Signals SDK | `lib/didit/browser.ts`, `lib/didit/provider.tsx` |
 | KYC and AML onboarding | Verification and AML screening | `app/api/fintech/onboarding/route.ts`, `scripts/lib/workflows.mjs` |
 | Payments unlock after approval | Verification decision | `app/api/fintech/token/route.ts` |
 | Monitored payments | Transaction Monitoring | `lib/fintech/alder.ts`, `components/fintech/use-alder.ts` |

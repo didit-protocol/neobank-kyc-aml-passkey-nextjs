@@ -311,7 +311,7 @@ function Page({ page }: { page: RecordPage }) {
             </div>
           </div>
           {page.kpis.length ? (
-            <div className="cs-kpis">
+            <div className="cs-kpis" data-count={page.kpis.length}>
               {page.kpis.map((kpi) => (
                 <div key={kpi.label} className="cs-kpi">
                   <small>{kpi.label}</small>
